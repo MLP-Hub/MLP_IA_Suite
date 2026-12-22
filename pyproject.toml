@@ -31,7 +31,7 @@ use_project_slug_as_plugin_directory = true
 [tool.poe.tasks.build]
 args = [{ name = "version", positional = true, required = true }]
 sequence = [
-    { script = "tasks:bake_requirements('pyproject.toml', 'dist/tmp/requirements.txt')" },
-    { cmd = "qgis-plugin-ci package ${version} --asset-path dist/tmp/requirements.txt" },
-    { script = "tasks:clean_requirements('dist/tmp/requirements.txt')" },
+    { script = "tasks:bake_requirements('pyproject.toml', 'src/requirements.txt')" },
+    { cmd = "qgis-plugin-ci package ${version} --asset-path src/requirements.txt" },
+    { script = "tasks:clean_requirements('src/requirements.txt')" },
 ]
