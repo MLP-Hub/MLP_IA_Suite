@@ -1,0 +1,70 @@
+[project]
+name = "mlp-ia-suite"
+version = "0.1"
+description = "End-to-end workflow for analysing terrestrial oblique images in QGIS"
+authors = [{ name = "Claire Wright | Mountain Legacy Project" }]
+requires-python = ">=3.12"
+# Written to requirements.txt inside the zip. Packages QGIS ships itself
+# (qgis, PyQt, GDAL, numpy) are left out on purpose.
+dependencies = [
+    "opencv-contrib-python>=4.10.0.84",
+    "scikit-image>=0.19.3",
+    "scipy",
+    "torch>=1.7.0",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet",
+    "qgis-plugin-ci>=3.0.0a1", # first version without a PyQt5 dependency
+]
+
+[tool.uv]
+package = false
+
+[tool.qgis-plugin-ci]
+plugin_path = "src"
+project_slug = "MLP_IA_Suite"
+github_organization_slug = "MLP-Hub"
+use_project_slug_as_plugin_directory = true
+
+# Bakes [project.dependencies] into requirements.txt. --no-deps keeps out
+# transitive packages such as numpy, which QGIS ships.
+[tool.poe.tasks]
+requirements = "uv pip compile pyproject.toml --no-deps --universal --no-header --no-annotate --upgrade --python-version 3.12 --output-file src/requirements.txt"
+
+# `uv run poe package <version>` writes the plugin zip. Commit first:
+# qgis-plugin-ci packages committed files and resets the working tree with git.
+[tool.poe.tasks.package]
+args = [{ name = "version", positional = true, required = true }]
+sequence = ["check", "build-zip ${version}"]
+
+# Aborts if src/ or pyproject.toml has uncommitted or untracked files
+[tool.poe.tasks.check]
+interpreter = "python"
+shell = """
+import subprocess, sys
+paths = ["src", "pyproject.toml", ":!src/requirements.txt"]
+changes = subprocess.run(
+    ["git", "status", "--porcelain", "--untracked-files=all", "--", *paths],
+    capture_output=True, text=True, check=True,
+).stdout
+if changes:
+    sys.exit("Commit these changes before packaging:\\n" + changes)
+"""
+
+[tool.poe.tasks.build-zip]
+args = [{ name = "version", positional = true, required = true }]
+ignore_fail = "return_non_zero" # always run clean, but still report a failure
+sequence = [
+    "requirements",
+    { cmd = "qgis-plugin-ci package ${version} --asset-path src/requirements.txt" },
+    "clean",
+]
+
+[tool.poe.tasks.clean]
+interpreter = "python"
+shell = """
+from pathlib import Path
+Path("src/requirements.txt").unlink(missing_ok=True)
+"""
