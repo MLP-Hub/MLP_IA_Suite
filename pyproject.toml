@@ -13,25 +13,15 @@ dependencies = [
     "torch>=1.7.0",
 ]
 
-[dependency-groups]
-dev = [
-    "poethepoet",
-    "qgis-plugin-ci>=3.0.0a1", # first version without a PyQt5 dependency
-]
-
 [tool.uv]
 package = false
 
-[tool.qgis-plugin-ci]
-plugin_path = "src"
-project_slug = "MLP_IA_Suite"
-github_organization_slug = "MLP-Hub"
-use_project_slug_as_plugin_directory = true
-
 [tool.poe.tasks.build]
-args = [{ name = "version", positional = true, required = true }]
-sequence = [
-    { script = "tasks:bake_requirements('pyproject.toml', 'src/requirements.txt')" },
-    { cmd = "qgis-plugin-ci package ${version} --asset-path src/requirements.txt" },
-    { script = "tasks:clean_requirements('src/requirements.txt')" },
+script = "tasks:build_qgis_plugin"
+verbosity = -1
+
+[dependency-groups]
+dev = [
+    "dunamai>=1.26.5",
+    "pyproject-parser>=0.14.0",
 ]
