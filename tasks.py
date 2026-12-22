@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 import re
 from abc import ABC, abstractmethod
@@ -63,12 +65,12 @@ def _get_requirements_txt(project: ProjectDict) -> _Source:
         def get_files(self) -> Sequence[tuple[Path, Path, str | None]]:
             deps = project["dependencies"]
             path = Path("requirements.txt")
-            return [(path, path, "\\n".join(str(dep) for dep in deps) + "\\n")]
+            return [(path, path, "\n".join(str(dep) for dep in deps) + "\n")]
 
     return _RequirementsTxtSource()
 
 
-_VERSION_REGEX: re.Pattern[str] = re.compile(r"^version=.*$")
+_VERSION_REGEX: re.Pattern[str] = re.compile(r"^version=.*$", re.MULTILINE)
 
 
 def _get_metadata_txt(metadata_txt: Path, version: str) -> _Source:
@@ -83,9 +85,9 @@ def _get_metadata_txt(metadata_txt: Path, version: str) -> _Source:
 
 
 def _get_version(project: ProjectDict) -> str:
-    if "version" in project["dynamic"]:
-        return Version.from_git().serialize(style=Style.SemVer, dirty=True)
-    version = project["version"]
+    if "dynamic" in project and"version" in project["dynamic"]:
+        return Version.from_git().serialize(style=Style.Pep440, dirty=True)
+    version = project.get("version")
     if version is None:
         raise ValueError("[project] version is not specified in pyproject.toml")
     return str(version)
@@ -113,7 +115,8 @@ def build_qgis_plugin() -> None:
     changelog_md = Path("CHANGELOG.md")
     
     source = [
-        _DirectorySource(Path("src")),  # TODO
+        _DirectorySource(Path("src")),  # TODO: configurable & filter
+        _FileSource(readme_md, readme_md),
         _get_requirements_txt(project_info),
         _get_metadata_txt(metadata_txt, version)
     ]
@@ -126,6 +129,6 @@ def build_qgis_plugin() -> None:
     _zip_directory(
         sources=source,
         archive=output,
-        root=Path(project_info["name"])
+        root=Path(project_info["name"].replace("-", "_"))
     )
     _LOGGER.info("Build successful: %s", output)
