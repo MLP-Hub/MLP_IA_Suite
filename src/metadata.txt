@@ -9,6 +9,7 @@ email=claire.wright.mi@gmail.com
 about=This plugin contains four tools for analysing oblique terrestrial photographs. The final product is a classified and spatially referenced viewshed representing the landscape shown in the photograph.
 
 repository=https://github.com/ClaireWrightMi/MLP_IA_Suite
+tracker=https://github.com/MLP-Hub/MLP_IA_Suite/issues
 # End of mandatory metadata
 
 # Recommended items:
@@ -30,7 +31,7 @@ deprecated=False
 # Since QGIS 3.8, a comma separated list of plugins to be installed
 # (or upgraded) can be specified.
 # Check the documentation for more information.
-# plugin_dependencies=
+# plugin_dependencies=qpip
 
 Category of the plugin: Raster, Vector, Database or Web
 # category=Plugins
