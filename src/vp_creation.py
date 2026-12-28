@@ -88,7 +88,7 @@ def loadCamParam(dlg):
     dialog.setFileMode(QFileDialog.ExistingFile)
     dialog.setOption(dialog.DontUseNativeDialog)
     dialog.setNameFilter("Text files (*.txt)")
-    if dialog.exec_():
+    if dialog.exec():
         cam_filepath = dialog.selectedFiles()[0]
     else:
         return
@@ -128,7 +128,7 @@ def saveCamParam(dlg):
     dialog.setNameFilter("Text files (*.txt)")
     dialog.setDefaultSuffix("txt")
 
-    if dialog.exec_():
+    if dialog.exec():
         cam_filepath = dialog.selectedFiles()[0]
     else:
         return
@@ -537,7 +537,7 @@ def saveVP(dlg):
     dialog.setDefaultSuffix("tiff")
     dialog.setAcceptMode(QFileDialog.AcceptSave)
 
-    if dialog.exec_():
+    if dialog.exec():
         save_vp_path = dialog.selectedFiles()[0]
 
         cv2.imwrite(save_vp_path, vp)

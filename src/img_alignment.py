@@ -25,7 +25,7 @@ from .interface_tools import addImg, removeLayer, sideBySide
 
 from qgis.gui import QgsMapToolEmitPoint, QgsMapToolIdentifyFeature
 from qgis.core import QgsVectorLayer, QgsField, QgsProject, QgsFeature, QgsGeometry, QgsMarkerSymbol, QgsFontMarkerSymbolLayer, QgsPointXY
-from PyQt5.QtCore import Qt, QVariant
+from PyQt6.QtCore import Qt, QVariant
 from qgis.PyQt.QtWidgets import QTableWidgetItem, QFileDialog, QMessageBox
 
 import cv2
@@ -267,7 +267,7 @@ def saveCPs(dlg):
     dialog.setDefaultSuffix("txt")
     dialog.setAcceptMode(QFileDialog.AcceptSave)
 
-    if dialog.exec_():
+    if dialog.exec():
         cp_filepath = dialog.selectedFiles()[0]
     else:
         return
@@ -306,7 +306,7 @@ def loadCPs(layer_names, canvases, img_names, table, dlg):
         msg.setStandardButtons(QMessageBox.Ok | QMessageBox.Cancel)
         msg.setDefaultButton(QMessageBox.Ok)
         # Execute the message box and get the result
-        result = msg.exec_()
+        result = msg.exec()
 
         if result == QMessageBox.Cancel:
             return
@@ -330,7 +330,7 @@ def loadCPs(layer_names, canvases, img_names, table, dlg):
     dialog.setFileMode(QFileDialog.ExistingFile)
     dialog.setOption(dialog.DontUseNativeDialog)
     dialog.setNameFilter("Text files (*.txt)")
-    if dialog.exec_():
+    if dialog.exec():
         cp_filepath = dialog.selectedFiles()[0]
     else:
         return
@@ -585,7 +585,7 @@ def saveAlign(dlg):
     dialog.setDefaultSuffix("tiff")
     dialog.setAcceptMode(QFileDialog.AcceptSave)
 
-    if dialog.exec_():
+    if dialog.exec():
         align_path = dialog.selectedFiles()[0]
         cv2.imwrite(align_path, aligned_img)
     

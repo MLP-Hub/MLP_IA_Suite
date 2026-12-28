@@ -31,7 +31,7 @@ import tempfile
 
 from qgis.core import QgsRasterLayer, QgsProject, QgsRasterFileWriter, QgsRasterPipe
 from qgis.PyQt.QtWidgets import QFileDialog
-from PyQt5.QtCore import Qt
+from PyQt6.QtCore import Qt
 from qgis import processing
 
 from .interface_tools import errorMessage,  loadLayer
@@ -44,7 +44,7 @@ def addLayer(filter_string, listWidget):
     dialog.setOption(dialog.DontUseNativeDialog)
     dialog.setNameFilter(filter_string)
 
-    if dialog.exec_():
+    if dialog.exec():
         filepaths = dialog.selectedFiles() # get user selected file(s)
         for filepath in filepaths:
             match = listWidget.findItems(filepath,Qt.MatchExactly) # check to ensure filepath doesn't exist already
@@ -268,7 +268,7 @@ def saveMosaic(dlg):
     dialog.setDefaultSuffix("tiff")
     dialog.setAcceptMode(QFileDialog.AcceptSave)
 
-    if dialog.exec_():
+    if dialog.exec():
         save_mosaic_path = dialog.selectedFiles()[0]
 
         # get CRS from first layer in list

@@ -59,7 +59,7 @@ def getFolder(lineEdit):
     dialog.setFileMode(QFileDialog.Directory)
     dialog.setOption(dialog.DontUseNativeDialog)
 
-    if dialog.exec_():
+    if dialog.exec():
         filepath = dialog.selectedFiles()[0]
         lineEdit.setText(filepath)
     else:
@@ -73,7 +73,7 @@ def getFile(lineEdit, filter_string):
     dialog.setOption(dialog.DontUseNativeDialog)
     dialog.setNameFilter(filter_string)
 
-    if dialog.exec_():
+    if dialog.exec():
         filepath = dialog.selectedFiles()[0]
         lineEdit.setText(filepath)
     else:

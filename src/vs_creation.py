@@ -436,7 +436,7 @@ def saveVS(dlg):
     dialog.setDefaultSuffix("tiff")
     dialog.setAcceptMode(QFileDialog.AcceptSave)
 
-    if dialog.exec_():
+    if dialog.exec():
         save_vs_path = dialog.selectedFiles()[0]
 
         # get CRS from DEM
