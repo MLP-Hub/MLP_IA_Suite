@@ -106,7 +106,7 @@ def runPylc(dlg):
     # check if mask exists in tempfile but was not saved
     if dlg.refresh_dict["PyLC"]["Mask"] is None and dlg.pylc_run:
         ret = messageBox("PyLC mask")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
 
     pylc_args = pylcArgs(dlg) # get pylc args
@@ -147,10 +147,10 @@ def saveMask(dlg):
 
     # open save dialog and save aligned image
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("PNG format (*.png)")
     dialog.setDefaultSuffix("png")
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
 
     if dialog.exec():
         mask_path = dialog.selectedFiles()[0]

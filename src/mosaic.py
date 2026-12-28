@@ -40,14 +40,14 @@ def addLayer(filter_string, listWidget):
     """Users provides raster layer to add to list"""
 
     dialog = QFileDialog()
-    dialog.setFileMode(QFileDialog.ExistingFiles)
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setFileMode(QFileDialog.FileMode.ExistingFiles)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter(filter_string)
 
     if dialog.exec():
         filepaths = dialog.selectedFiles() # get user selected file(s)
         for filepath in filepaths:
-            match = listWidget.findItems(filepath,Qt.MatchExactly) # check to ensure filepath doesn't exist already
+            match = listWidget.findItems(filepath,Qt.MatchFlag.MatchExactly) # check to ensure filepath doesn't exist already
             if len(match) == 0:
                 listWidget.addItem(filepath) # if not a duplicate, add filepath to list
     else:
@@ -263,10 +263,10 @@ def saveMosaic(dlg):
 
     # open save dialog 
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("TIFF format (*.tiff *.TIFF)")
     dialog.setDefaultSuffix("tiff")
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
 
     if dialog.exec():
         save_mosaic_path = dialog.selectedFiles()[0]

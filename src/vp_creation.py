@@ -85,8 +85,8 @@ def loadCamParam(dlg):
     """This function loads camera parameters from a text file"""
         
     dialog = QFileDialog()
-    dialog.setFileMode(QFileDialog.ExistingFile)
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setFileMode(QFileDialog.FileMode.ExistingFile)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("Text files (*.txt)")
     if dialog.exec():
         cam_filepath = dialog.selectedFiles()[0]
@@ -123,8 +123,8 @@ def saveCamParam(dlg):
     """This function saves current camera parameters to a text file"""
 
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
     dialog.setNameFilter("Text files (*.txt)")
     dialog.setDefaultSuffix("txt")
 
@@ -351,7 +351,7 @@ def createVP(dlg):
     # checks if VP exists but hasn't been saved
     if dlg.refresh_dict["VP"]["VP"] is None and dlg.vp_path is not None:
         ret = messageBox("Virtual photograph")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
     
     cam_params = readCamParams(dlg) # read camera parameters
@@ -390,7 +390,7 @@ def createVP(dlg):
         
         msg = QMessageBox()
         msg.setText("Clipping DEM and processing hillshade. This may take several minutes. QGIS may show as not responding. Do not click anything.")
-        msg.setIcon(QMessageBox.Warning)
+        msg.setIcon(QMessageBox.Icon.Warning)
         msg.exec()   
         try:
             dlg.clip_DEM_path, dlg.clip_DEM_layer = clipDEM(DEM_layer, cam_params['lat'], cam_params['lon'])
@@ -417,7 +417,7 @@ def createVP(dlg):
     dc = (img_w/2)/math.tan(math.radians(cam_params['h_fov']/2)) # distance to camera in pixels for image center
     
     progressDlg = QProgressDialog("Creating virtual photograph...","Cancel", 0, img_w)
-    progressDlg.setWindowModality(Qt.WindowModal)
+    progressDlg.setWindowModality(Qt.WindowModality.WindowModal)
     progressDlg.setValue(0)
     progressDlg.forceShow()
     progressDlg.show()  
@@ -532,10 +532,10 @@ def saveVP(dlg):
 
     # open save dialog
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("TIFF format (*.tiff *.TIFF)")
     dialog.setDefaultSuffix("tiff")
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
 
     if dialog.exec():
         save_vp_path = dialog.selectedFiles()[0]

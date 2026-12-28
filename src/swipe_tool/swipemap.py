@@ -71,7 +71,7 @@ class SwipeMap(QgsMapCanvasItem):
       image = job.renderedImage()
       if bool( self.canvas.property('retro') ):
         image = image.scaled( image.width() / 3, image.height() / 3 )
-        image = image.convertToFormat( QImage.Format_Indexed8, Qt.OrderedDither | Qt.OrderedAlphaDither )
+        image = image.convertToFormat( QImage.Format.Format_Indexed8, Qt.ImageConversionFlag.OrderedDither | Qt.ImageConversionFlag.OrderedAlphaDither )
       self.image = image
 
     if len( self.layers ) == 0:
@@ -79,7 +79,7 @@ class SwipeMap(QgsMapCanvasItem):
 
     settings = QgsMapSettings(self.canvas.mapSettings())
     settings.setLayers(self.layers)
-    settings.setBackgroundColor(QColor(Qt.transparent))
+    settings.setBackgroundColor(QColor(Qt.GlobalColor.transparent))
     settings.setDevicePixelRatio(1)
     
     self.setRect( self.canvas.extent() )

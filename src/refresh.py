@@ -34,12 +34,12 @@ def messageBox(item):
     """Shows message box asking about unsaved items"""
 
     msgBox = QMessageBox()
-    msgBox.setIcon(QMessageBox.Warning)
+    msgBox.setIcon(QMessageBox.Icon.Warning)
     msgBox.setText("{} is not saved.".format(item))
     msgBox.setInformativeText("Refresh anyway?")
-    msgBox.setStandardButtons(QMessageBox.No)
-    msgBox.addButton(QMessageBox.Yes)
-    msgBox.setDefaultButton(QMessageBox.No)
+    msgBox.setStandardButtons(QMessageBox.StandardButton.No)
+    msgBox.addButton(QMessageBox.StandardButton.Yes)
+    msgBox.setDefaultButton(QMessageBox.StandardButton.No)
     ret = msgBox.exec()
 
     return ret
@@ -60,7 +60,7 @@ def refresh_PyLC(dlg, canvas_list):
     # check if mask is saved
     if dlg.refresh_dict["PyLC"]["Mask"] is None and dlg.PyLC_path is not None:
         ret = messageBox("PyLC mask")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
 
     # then empty all canvases
@@ -122,12 +122,12 @@ def refresh_VP(dlg, canvas_list):
     cam_modified = checkCamParams(dlg)
     if dlg.refresh_dict["VP"]["Cam"] is None and cam_modified:
         ret = messageBox("Camera parameters")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
         
     if dlg.refresh_dict["VP"]["VP"] is None and dlg.vp_path is not None:
         ret = messageBox("Virtual photograph")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
       
     # then empty all canvases
@@ -175,17 +175,17 @@ def refresh_align(dlg, canvas_list):
     # CPs, aligned image, aligned mask if available
     if dlg.refresh_dict["Align"]["Img"] is None and dlg.aligned_img_path is not None:
         ret = messageBox("Aligned image")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
     
     if dlg.Mask_lineEdit.text() and dlg.refresh_dict["Align"]["Mask"] is None and dlg.aligned_mask_path is not None:
         ret = messageBox("Aligned mask")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
 
     if (QgsProject.instance().mapLayersByName("Source CP Layer") or QgsProject.instance().mapLayersByName("Dest CP Layer")) and dlg.refresh_dict["Align"]["CPs"] is None:
         ret = messageBox("Control points")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
     
     # then empty all canvases
@@ -242,7 +242,7 @@ def refresh_VS(dlg, canvas_list):
     # first check if VS is saved
     if dlg.refresh_dict["VS"]["VS"] is None and dlg.vs_path is not None:
         ret = messageBox("Viewshed")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
 
     # then empty all canvases

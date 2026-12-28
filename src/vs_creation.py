@@ -161,7 +161,7 @@ def drawViewshed(dlg):
     xmins, xmaxs, ymins, ymaxs = [], [], [], [] # initiate variables to find visible extent for clipping later
 
     progressDlg = QProgressDialog("Creating viewshed...","Cancel", 0, img_w)
-    progressDlg.setWindowModality(Qt.WindowModal)
+    progressDlg.setWindowModality(Qt.WindowModality.WindowModal)
     progressDlg.setValue(0)
     progressDlg.forceShow()
     progressDlg.show()
@@ -329,7 +329,7 @@ def showMask(dlg):
     pic.setPixmap(QPixmap.fromImage(aligned_mask))
     scene.addItem(pic)
 
-    dlg.Mask_graphic.fitInView(0,0,w,h, Qt.KeepAspectRatio)
+    dlg.Mask_graphic.fitInView(0,0,w,h, Qt.AspectRatioMode.KeepAspectRatio)
 
 def enableTools(dlg):
     """Enables canvas tools once canvas is populated with mask and image"""
@@ -345,7 +345,7 @@ def createVS(dlg):
     # first check if temp VS exists unsaved
     if dlg.refresh_dict["VS"]["VS"] is None and dlg.vs_path is not None:
         ret = messageBox("Viewshed")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
     try:
         vs, DEM_layer, vis_ex, probs_lyr = drawViewshed(dlg) # create viewshed using ray tracing
@@ -431,10 +431,10 @@ def saveVS(dlg):
 
     # open save dialog
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("TIFF format (*.tiff *.TIFF)")
     dialog.setDefaultSuffix("tiff")
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
 
     if dialog.exec():
         save_vs_path = dialog.selectedFiles()[0]

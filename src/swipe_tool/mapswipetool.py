@@ -33,8 +33,8 @@ class MapSwipeTool(QgsMapTool):
     self.swipe = SwipeMap( self.canvas )
     self.checkDirection =  self.hasSwipe = self.disabledSwipe = None
     self.firstPoint = QPoint()
-    self.cursorV = QCursor( Qt.SplitVCursor )
-    self.cursorH = QCursor( Qt.SplitHCursor )
+    self.cursorV = QCursor( Qt.CursorShape.SplitVCursor )
+    self.cursorH = QCursor( Qt.CursorShape.SplitHCursor )
  
 
   def canvasPressEvent(self, e):
@@ -42,7 +42,7 @@ class MapSwipeTool(QgsMapTool):
       self.firstPoint.setX( e.x() )
       self.firstPoint.setY( e.y() )
       self.checkDirection = True
-      self.canvas.setCursor(QCursor(Qt.PointingHandCursor))
+      self.canvas.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
       #self.hasSwipe = False
       #self.disabledSwipe = False
       self.swipe.clear()
@@ -51,7 +51,7 @@ class MapSwipeTool(QgsMapTool):
 
   def canvasReleaseEvent(self, e):
     self.hasSwipe = False
-    self.canvas.setCursor(QCursor(Qt.PointingHandCursor))
+    self.canvas.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
     self.deactivated.emit()
     self.swipe.clear()
     

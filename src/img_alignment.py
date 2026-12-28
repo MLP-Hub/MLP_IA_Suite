@@ -151,7 +151,7 @@ def addCPTool(dlg, canvas, name, img_name):
 
     dlg.CPtool = QgsMapToolEmitPoint(canvas) # create control point tool
     dlg.CPtool.canvasClicked.connect(lambda point: addCPfromClick(dlg, point, canvas, name)) # add cp to canvas when user clicks the image
-    dlg.CPtool.setCursor(Qt.CrossCursor) # use crosshair cursor
+    dlg.CPtool.setCursor(Qt.CursorShape.CrossCursor) # use crosshair cursor
     canvas.setMapTool(dlg.CPtool) # set the map tool for the canvas
 
 def deleteCP(f, vl_list, table, dlg):
@@ -262,10 +262,10 @@ def saveCPs(dlg):
     """Allows user to save set of control points"""
 
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("Text files (*.txt)")
     dialog.setDefaultSuffix("txt")
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
 
     if dialog.exec():
         cp_filepath = dialog.selectedFiles()[0]
@@ -302,13 +302,13 @@ def loadCPs(layer_names, canvases, img_names, table, dlg):
         # delete existing CPs
         msg = QMessageBox()
         msg.setText("This operation will clear your current control points.")
-        msg.setIcon(QMessageBox.Warning)
-        msg.setStandardButtons(QMessageBox.Ok | QMessageBox.Cancel)
-        msg.setDefaultButton(QMessageBox.Ok)
+        msg.setIcon(QMessageBox.Icon.Warning)
+        msg.setStandardButtons(QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel)
+        msg.setDefaultButton(QMessageBox.StandardButton.Ok)
         # Execute the message box and get the result
         result = msg.exec()
 
-        if result == QMessageBox.Cancel:
+        if result == QMessageBox.StandardButton.Cancel:
             return
         
         # clear the table
@@ -327,8 +327,8 @@ def loadCPs(layer_names, canvases, img_names, table, dlg):
    
     # first, get user specified text file containing previously saved CPs
     dialog = QFileDialog()
-    dialog.setFileMode(QFileDialog.ExistingFile)
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setFileMode(QFileDialog.FileMode.ExistingFile)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("Text files (*.txt)")
     if dialog.exec():
         cp_filepath = dialog.selectedFiles()[0]
@@ -580,10 +580,10 @@ def saveAlign(dlg):
 
     # open save dialog and save aligned image
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("TIFF format (*.tiff *.TIFF)")
     dialog.setDefaultSuffix("tiff")
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
 
     if dialog.exec():
         align_path = dialog.selectedFiles()[0]
