@@ -39,8 +39,8 @@ class MapSwipeTool(QgsMapTool):
 
   def canvasPressEvent(self, e):
       self.hasSwipe = True
-      self.firstPoint.setX( e.x() )
-      self.firstPoint.setY( e.y() )
+      self.firstPoint.setX( e.pixelPoint().x() )
+      self.firstPoint.setY( e.pixelPoint().y() )
       self.checkDirection = True
       self.canvas.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
       #self.hasSwipe = False
@@ -58,14 +58,14 @@ class MapSwipeTool(QgsMapTool):
   def canvasMoveEvent(self, e):
     if self.hasSwipe:
       if self.checkDirection:
-        dX = abs( e.x() - self.firstPoint.x() )
-        dY = abs( e.y() - self.firstPoint.y() )
+        dX = abs( e.pixelPoint().x() - self.firstPoint.x() )
+        dY = abs( e.pixelPoint().y() - self.firstPoint.y() )
         isVertical = dX > dY
         self.swipe.setIsVertical( isVertical )
         self.checkDirection = False
         self.canvas.setCursor( self.cursorH if isVertical else self.cursorV )
         
-    self.swipe.setLength( e.x(), e.y() )
+    self.swipe.setLength( e.pixelPoint().x(), e.pixelPoint().y() )
 
   def disable(self):
     self.swipe.clear()
