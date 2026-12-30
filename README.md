@@ -38,3 +38,8 @@ Example data and written instructions can be downloaded [here](https://doi.org/1
 Install uv and poethepoet on your system: `pip install uv poethepoet --upgrade`, clone this repository and run `uv sync` inside of it. The repository is now set up. Try it and run `debug_run.py`!
 
 To build a release for QGIS run `poe build` and take the ZIP from `dist/`.
+
+
+## Release
+
+Add a Git tag (eg. `v0.2.0`) and push it to origin. Then, a workflow will start and publish it as repository artifact right on the landing page of the repository. Older versions will be available as well.
