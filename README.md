@@ -20,7 +20,9 @@ Install the latest version of QGIS through the OSGeo4W installer from [here](htt
 Install the latest version of QGIS [here](https://qgis.org/en/site/forusers/download.html).
 
 ### Installing the Plugin
-From the Code menu (green button) on the [GitHub page](https://github.com/MLP-Hub/MLP_IA_Suite), select Download ZIP.  
+> [!IMPORTANT]
+> **ZIP download currently not working!**
+From the Code menu (green button) on the [GitHub page](https://github.com/MLP-Hub/MLP_IA_Suite), select Download ZIP.
 From the Plugins menu in QGIS, choose Manage and Install Plugins, then Install from ZIP. Upload the ZIP file that you just downloaded from GitHub.
 MIAS relies on some Python packages that do not come installed with QGIS. Once you installed the plugin, qpip might pop up and prompt you to decide if conflicts exist. Everything works out of the box if you don't see a dialog.
 
@@ -30,4 +32,6 @@ Example data and written instructions can be downloaded [here](https://doi.org/1
 
 ## Development
 
-Install uv on your system: `pip install uv --upgrade`, clone this repository and run `uv sync` inside of it. The repository is now set up. Try it and run `debug_run.py`!
+Install uv and poethepoet on your system: `pip install uv poethepoet --upgrade`, clone this repository and run `uv sync` inside of it. The repository is now set up. Try it and run `debug_run.py`!
+
+To build a release for QGIS run `poe build` and take the ZIP from `dist/`.
