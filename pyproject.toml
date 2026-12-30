@@ -3,7 +3,7 @@ name = "mlp-ia-suite"
 version = "0.1"
 description = "End-to-end workflow for analysing terrestrial oblique images in QGIS"
 authors = [{ name = "Claire Wright | Mountain Legacy Project" }]
-requires-python = ">=3.12"
+requires-python = "==3.12.*"
 # Written to requirements.txt inside the zip. Packages QGIS ships itself
 # (qgis, PyQt, GDAL, numpy) are left out on purpose.
 dependencies = [
@@ -24,4 +24,5 @@ verbosity = -1
 dev = [
     "dunamai>=1.26.5",
     "pyproject-parser>=0.14.0",
+    "qgis-plugin-runtime>=1.0.0",
 ]
