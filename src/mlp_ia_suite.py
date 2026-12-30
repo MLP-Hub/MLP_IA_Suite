@@ -234,7 +234,7 @@ class MLP_IA_Suite:
         self.dlg.vp_path = None # initiate variable to hold path to VP (for temp file)
 
         # Set up line edits (to take appropriate data type)
-        numValidator = QDoubleValidator(bottom = 0, notation=QDoubleValidator.StandardNotation) # only allow positive float
+        numValidator = QDoubleValidator(bottom = 0, notation=QDoubleValidator.Notation.StandardNotation) # only allow positive float
         self.dlg.Easting_lineEdit.setValidator(numValidator)
         self.dlg.Northing_lineEdit.setValidator(numValidator)
         self.dlg.Azi_lineEdit.setValidator(numValidator)
@@ -374,7 +374,7 @@ class MLP_IA_Suite:
         self.dlg.show()
 
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and

@@ -35,7 +35,7 @@ def errorMessage(txt):
     """Displays error message to user"""
     msg = QMessageBox()
     msg.setText(txt)
-    msg.setIcon(QMessageBox.Critical)
+    msg.setIcon(QMessageBox.Icon.Critical)
     msg.exec()
 
 def setScaleBoxVal(dlg, val):
@@ -56,10 +56,10 @@ def getFolder(lineEdit):
     """Select folder (usually output directory)"""
 
     dialog = QFileDialog()
-    dialog.setFileMode(QFileDialog.Directory)
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setFileMode(QFileDialog.FileMode.Directory)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
 
-    if dialog.exec_():
+    if dialog.exec():
         filepath = dialog.selectedFiles()[0]
         lineEdit.setText(filepath)
     else:
@@ -69,11 +69,11 @@ def getFile(lineEdit, filter_string):
     """Select file"""
 
     dialog = QFileDialog()
-    dialog.setFileMode(QFileDialog.ExistingFile)
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setFileMode(QFileDialog.FileMode.ExistingFile)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter(filter_string)
 
-    if dialog.exec_():
+    if dialog.exec():
         filepath = dialog.selectedFiles()[0]
         lineEdit.setText(filepath)
     else:

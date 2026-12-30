@@ -45,13 +45,13 @@ def pylcArgs(dlg):
     """Gets user input and sets up PyLC arguments"""
 
     # Get user input parameters
-    if dlg.InputModel_lineEdit.text() is "":
+    if dlg.InputModel_lineEdit.text() == "":
         errorMessage("Input model cannot be empty")
         return
     else:
         model_path = os.path.normpath(dlg.InputModel_lineEdit.text())
 
-    if dlg.InputImg_lineEdit.text() is "":
+    if dlg.InputImg_lineEdit.text() == "":
         errorMessage("Input image cannot be empty")
         return
     else:
@@ -106,7 +106,7 @@ def runPylc(dlg):
     # check if mask exists in tempfile but was not saved
     if dlg.refresh_dict["PyLC"]["Mask"] is None and dlg.pylc_run:
         ret = messageBox("PyLC mask")
-        if ret == QMessageBox.No:
+        if ret == QMessageBox.StandardButton.No:
             return
 
     pylc_args = pylcArgs(dlg) # get pylc args
@@ -147,12 +147,12 @@ def saveMask(dlg):
 
     # open save dialog and save aligned image
     dialog = QFileDialog()
-    dialog.setOption(dialog.DontUseNativeDialog)
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
     dialog.setNameFilter("PNG format (*.png)")
     dialog.setDefaultSuffix("png")
-    dialog.setAcceptMode(QFileDialog.AcceptSave)
+    dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
 
-    if dialog.exec_():
+    if dialog.exec():
         mask_path = dialog.selectedFiles()[0]
 
         cv2.imwrite(mask_path, mask)

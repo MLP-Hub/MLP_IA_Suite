@@ -69,7 +69,7 @@ def test_model(args):
             model_outputs = []
             
             progressDlg = QProgressDialog("Running classification...","Cancel", 0, len(img_tiles))
-            progressDlg.setWindowModality(Qt.WindowModal)
+            progressDlg.setWindowModality(Qt.WindowModality.WindowModal)
             progressDlg.setValue(0)
             progressDlg.forceShow()
             progressDlg.show()
