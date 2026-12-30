@@ -1,13 +1,14 @@
 [project]
 name = "mlp-ia-suite"
-version = "0.1"
+version = "0.2"
 description = "End-to-end workflow for analysing terrestrial oblique images in QGIS"
 authors = [{ name = "Claire Wright | Mountain Legacy Project" }]
 requires-python = "==3.12.*"
 # Written to requirements.txt inside the zip. Packages QGIS ships itself
 # (qgis, PyQt, GDAL, numpy) are left out on purpose.
 dependencies = [
-    "opencv-contrib-python>=4.10.0.84",
+    "numpy>=1.18.5",
+    "opencv-python>=3.4.1",
     "scikit-image>=0.19.3",
     "scipy",
     "torch>=1.7.0",

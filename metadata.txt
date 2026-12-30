@@ -1,6 +1,6 @@
 [general]
 name=MLP Image Analysis Suite
-qgisMinimumVersion=3.0
+qgisMinimumVersion=4.0
 description=This plugin contains an end-to-end workflow for analysing terrestrial oblique images 
 version=0.1
 author=Claire Wright | Mountain Legacy Project
@@ -31,7 +31,7 @@ deprecated=False
 # Since QGIS 3.8, a comma separated list of plugins to be installed
 # (or upgraded) can be specified.
 # Check the documentation for more information.
-# plugin_dependencies=qpip
+plugin_dependencies=qpip
 
 Category of the plugin: Raster, Vector, Database or Web
 # category=Plugins
