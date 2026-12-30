@@ -200,3 +200,8 @@ poetry.toml
 # LSP config files
 pyrightconfig.json
 
+# PyCharm: share only the tool and inspection settings
+.idea/*
+!.idea/inspectionProfiles/
+!.idea/pyLspTools.xml
+!.idea/vcs.xml
