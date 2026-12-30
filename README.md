@@ -32,6 +32,9 @@ Example data and written instructions can be downloaded [here](https://doi.org/1
 
 ## Development
 
+> [!IMPORTANT]
+> While the plugin can run on any OS within QGIS, the development requires Windows to allow for debugging!
+
 Install uv and poethepoet on your system: `pip install uv poethepoet --upgrade`, clone this repository and run `uv sync` inside of it. The repository is now set up. Try it and run `debug_run.py`!
 
 To build a release for QGIS run `poe build` and take the ZIP from `dist/`.
