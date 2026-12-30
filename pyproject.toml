@@ -49,6 +49,12 @@ package = false
 cmd = "hatchling build -t qgis-plugin-build"
 
 [dependency-groups]
+# Everything that "poe build" needs. The release workflow installs only this group.
+build = [
+    "qgis-plugin-build>=1.0.0",
+    "versioningit>=3.3.0",
+]
 dev = [
+    { include-group = "build" },
     "qgis-plugin-runtime>=1.0.0",
 ]
