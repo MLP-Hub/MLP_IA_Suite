@@ -21,7 +21,7 @@ Homepage = "https://github.com/MLP-Hub/MLP_IA_Suite"
 Repository = "https://github.com/MLP-Hub/MLP_IA_Suite"
 Issues = "https://github.com/MLP-Hub/MLP_IA_Suite/issues"
 
-[tool.qgis-build-backend]
+[tool.qgis-plugin-build]
 source = "src"
 about = "This plugin contains four tools for analysing oblique terrestrial photographs. The final product is a classified and spatially referenced viewshed representing the landscape shown in the photograph."
 qgis-minimum-version = "4.0"
