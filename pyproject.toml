@@ -1,11 +1,13 @@
 [project]
 name = "mlp-ia-suite"
-version = "0.2"
+dynamic = ["version"]
 description = "End-to-end workflow for analysing terrestrial oblique images in QGIS"
-authors = [{ name = "Claire Wright | Mountain Legacy Project" }]
+readme = "README.md"
+authors = [{ name = "Claire Wright | Mountain Legacy Project", email = "claire.wright.mi@gmail.com" }]
+keywords = ["python", "oblique image", "automated classification", "monoplotting"]
 requires-python = "==3.12.*"
 # Written to requirements.txt inside the zip. Packages QGIS ships itself
-# (qgis, PyQt, GDAL, numpy) are left out on purpose.
+# (qgis, PyQt, GDAL) are left out on purpose.
 dependencies = [
     "numpy>=1.18.5",
     "opencv-python>=3.4.1",
@@ -14,16 +16,39 @@ dependencies = [
     "torch>=1.7.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/MLP-Hub/MLP_IA_Suite"
+Repository = "https://github.com/MLP-Hub/MLP_IA_Suite"
+Issues = "https://github.com/MLP-Hub/MLP_IA_Suite/issues"
+
+[tool.qgis-build-backend]
+source = "src"
+about = "This plugin contains four tools for analysing oblique terrestrial photographs. The final product is a classified and spatially referenced viewshed representing the landscape shown in the photograph."
+qgis-minimum-version = "4.0"
+display-name = "MLP Image Analysis Suite"
+icon = "icon.png"
+experimental = true
+
+[tool.hatch.version]
+source = "versioningit"
+
+[tool.versioningit.vcs]
+method = "git"
+match = ["v[0-9]*.[0-9]*.[0-9]*"]  # same tags as in .github/workflows/release.yml
+default-tag = "0.0.0"
+
+[tool.versioningit.format]
+distance = "{base_version}.post{distance}+{vcs_name}.{rev}"
+dirty = "{base_version}+dirty.{vcs_name}.{rev}.{build_date:%Y%m%d}"
+distance-dirty = "{base_version}.post{distance}+dirty.{vcs_name}.{rev}.{build_date:%Y%m%d}"
+
 [tool.uv]
 package = false
 
 [tool.poe.tasks.build]
-script = "tasks:build_qgis_plugin"
-verbosity = -1
+cmd = "hatchling build -t qgis-plugin-build"
 
 [dependency-groups]
 dev = [
-    "dunamai>=1.26.5",
-    "pyproject-parser>=0.14.0",
     "qgis-plugin-runtime>=1.0.0",
 ]
